@@ -18,9 +18,28 @@ def test_step_response_reaches_setpoint():
 
 
 def test_reset_clears_internal_state():
-    pid = PIDController(kp=1.0, ki=1.0, kd=0.1)
-    pid.update(setpoint=50.0, measured=0.0, dt=0.01)
+    pid = PIDController(kp=1.0, ki=1.0, kd=0.0, out_min=-12.0, out_max=12.0)
+    pid.update(setpoint=5.0, measured=0.0, dt=0.01)
     assert pid.integral != 0.0
     pid.reset()
     assert pid.integral == 0.0
     assert pid.prev_error == 0.0
+
+
+def test_anti_windup_prevents_integral_accumulation_when_saturated():
+    pid_clamped = PIDController(kp=2.0, ki=5.0, kd=0.0, out_min=-12.0, out_max=12.0, anti_windup=True)
+    pid_unclamped = PIDController(
+        kp=2.0, ki=5.0, kd=0.0, out_min=-12.0, out_max=12.0, anti_windup=False
+    )
+    for _ in range(50):
+        pid_clamped.update(setpoint=100.0, measured=0.0, dt=0.01)
+        pid_unclamped.update(setpoint=100.0, measured=0.0, dt=0.01)
+
+    assert pid_clamped.integral < pid_unclamped.integral
+    assert pid_clamped.integral == pytest.approx(0.0)
+
+
+def test_anti_windup_reduces_step_overshoot():
+    omega_final, overshoot_pct = run_step_simulation(setpoint=100.0, steps=2000)
+    assert omega_final == pytest.approx(100.0, abs=1.0)
+    assert overshoot_pct <= 1.0
