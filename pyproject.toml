@@ -1,0 +1,13 @@
+[project]
+name = "robot-rizky-putra"
+version = "0.1.0"
+description = "Monorepo pengembangan sistem robot (Hardware, Firmware PID, ROS 2, Docker, Docs & CI)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["firmware/tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
