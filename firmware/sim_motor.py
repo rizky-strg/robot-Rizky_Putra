@@ -1,6 +1,15 @@
 """Simulasi motor DC orde-1 yang dikendalikan oleh PID kecepatan."""
 
-from firmware.motor_params import DT, MOTOR_GAIN, MOTOR_TAU, PID_KD, PID_KI, PID_KP, PWM_MAX, PWM_MIN
+from firmware.motor_params import (
+    DT,
+    MOTOR_GAIN,
+    MOTOR_TAU,
+    PID_KD,
+    PID_KI,
+    PID_KP,
+    PWM_MAX,
+    PWM_MIN,
+)
 from firmware.pid_controller import PIDController
 
 
@@ -14,8 +23,7 @@ def run_step_simulation(setpoint: float = 100.0, steps: int = 2000) -> tuple[flo
     for k in range(steps + 1):
         u = pid.update(setpoint=setpoint, measured=omega, dt=DT)
         omega += DT * (MOTOR_GAIN * u - omega) / MOTOR_TAU
-        if omega > peak:
-            peak = omega
+        peak = max(peak, omega)
         if k % 250 == 0:
             print(f"{k * DT:6.2f}   {omega:12.2f}   {u:6.2f}")
 
