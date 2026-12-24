@@ -1,0 +1,5 @@
+planner_server:
+  ros__parameters:
+    expected_planner_frequency: 10.0
+    use_sim_time: true
+    inflation_radius_m: 0.18

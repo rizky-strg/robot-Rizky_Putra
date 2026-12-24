@@ -1,0 +1,11 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_controller:
+  ros__parameters:
+    wheel_separation: 0.166
+    wheel_radius: 0.03445
+    cmd_vel_timeout: 0.5

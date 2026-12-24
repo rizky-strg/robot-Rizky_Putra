@@ -1,0 +1,6 @@
+part_id,component,qty,spec,notes
+MCU-01,ESP32 DevKit V1,1,240 MHz Dual-Core WiFi/BLE,Low-level PID controller
+DRV-01,L298N Motor Driver,1,Dual H-Bridge 2A,Drive 2 motor DC
+MTR-01,DC Gear Motor + Encoder,2,12V DC 300 RPM,Differential drive actuators
+IMU-01,GY-25 Tilt/Yaw Module,1,UART 115200 bps,Orientation feedback
+BAT-01,LiPo Battery 3S,1,11.1V 2200mAh,Main power rail
